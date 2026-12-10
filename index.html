@@ -88,11 +88,12 @@ section.collapsed > h2{margin-bottom:0}
 .k-preprint{border:1px solid var(--accent);color:var(--accent)}
 .k-thesis{border:1px solid var(--muted);color:var(--muted)}
 
+.email2{margin-top:4px}
 .email{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:.95rem}
-#em{user-select:all;overflow-wrap:anywhere}
-#copy{font-family:var(--mono);font-size:.72rem;padding:3px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--fg);cursor:pointer}
-#copy:hover{border-color:var(--accent);color:var(--accent)}
-#copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#em,#em2{user-select:all;overflow-wrap:anywhere}
+#copy,#copy2{font-family:var(--mono);font-size:.72rem;padding:3px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--fg);cursor:pointer}
+#copy:hover,#copy2:hover{border-color:var(--accent);color:var(--accent)}
+#copy:focus-visible,#copy2:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .people{display:grid;grid-template-columns:140px 1fr;gap:12px 20px;margin:0;align-items:baseline}
 .people dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
 .people dd{margin:0;min-width:0}
@@ -137,6 +138,7 @@ footer{font-family:var(--mono);font-size:.75rem;color:var(--muted);border-top:1p
       <p class="role-sub" lang="fr">Titulaire du diplôme national de doctorat en Mathématiques et leurs interactions délivré par l’Université de Toulouse.</p>
       <p class="role-sub" lang="fr">Titulaire du diplôme d’ingénieur ISAE-SUPAERO.</p>
       <p class="email"><span id="em">Jason.KaiXun@mbzuai.ac.ae</span> <button id="copy" type="button">Copy</button></p>
+      <p class="email email2"><span id="em2">kaixun5183 [at] gmail [dot] com</span> <button id="copy2" type="button" data-u="kaixun5183" data-d="gmail.com" aria-label="Copy personal email">Copy</button></p>
       <div class="links">
         <a href="https://scholar.google.com/citations?user=oErd7s0AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a href="https://orcid.org/0009-0005-8511-5652" target="_blank" rel="noopener">ORCID</a>
@@ -316,6 +318,12 @@ document.getElementById('copy').addEventListener('click',function(){
   const b=this, t=document.getElementById('em').textContent;
   const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};
   const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(()=>b.textContent='Copy',1600)};
+  try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+});
+document.getElementById('copy2').addEventListener('click',function(){
+  const b=this, t=b.dataset.u+'@'+b.dataset.d;
+  const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};
+  const sel=()=>{const el=document.getElementById('em2');el.textContent=t;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(()=>b.textContent='Copy',1600)};
   try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
 });
 (function(){
