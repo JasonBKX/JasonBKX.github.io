@@ -171,33 +171,27 @@ footer{font-family:var(--mono);font-size:.75rem;color:var(--muted);border-top:1p
     <ol class="pubs">
       <li class="pub"><span class="yr">2026</span><div>
         <h4>Multilevel filtering on manifolds with light Schrödinger bridges</h4>
-        <p class="auth"><strong>J. Beh</strong>, P. Del Moral, A. Jasra</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2611.22443" target="_blank" rel="noopener">arXiv:2611.22443</a></p>
+        <p class="auth"><strong>J. Beh</strong>, P. Del Moral, A. Jasra<span class="arx"> · <a href="https://arxiv.org/abs/2611.22443" target="_blank" rel="noopener">arXiv:2611.22443</a></span></p>
       </div></li>
       <li class="pub"><span class="yr">2026</span><div>
         <h4>Optimal importance sampling densities for estimating several expectations at once</h4>
-        <p class="auth"><strong>J. Beh</strong>, J. Morio</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2611.20831" target="_blank" rel="noopener">arXiv:2611.20831</a></p>
+        <p class="auth"><strong>J. Beh</strong>, J. Morio<span class="arx"> · <a href="https://arxiv.org/abs/2611.20831" target="_blank" rel="noopener">arXiv:2611.20831</a></span></p>
       </div></li>
       <li class="pub"><span class="yr">2026</span><div>
         <h4>Consistency considerations for rare-event importance sampling</h4>
-        <p class="auth"><strong>J. Beh</strong>, E. Flayac, J. Morio, F. Simatos</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2611.10094" target="_blank" rel="noopener">arXiv:2611.10094</a></p>
+        <p class="auth"><strong>J. Beh</strong>, E. Flayac, J. Morio, F. Simatos<span class="arx"> · <a href="https://arxiv.org/abs/2611.10094" target="_blank" rel="noopener">arXiv:2611.10094</a></span></p>
       </div></li>
       <li class="pub"><span class="yr">2026</span><div>
         <h4>Sequential entropic optimal transport for Bayesian inverse problems via multilevel Monte Carlo</h4>
-        <p class="auth"><strong>J. Beh</strong>, P. Del Moral, A. Jasra</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2610.29546" target="_blank" rel="noopener">arXiv:2610.29546</a></p>
+        <p class="auth"><strong>J. Beh</strong>, P. Del Moral, A. Jasra<span class="arx"> · <a href="https://arxiv.org/abs/2610.29546" target="_blank" rel="noopener">arXiv:2610.29546</a></span></p>
       </div></li>
       <li class="pub"><span class="yr">2025</span><div>
         <h4>Phase transition for conditional covariance matrices estimated by importance sampling, and implications for cross-entropy schemes in high dimension</h4>
-        <p class="auth"><strong>J. Beh</strong>, J. Morio, F. Simatos</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2511.11351" target="_blank" rel="noopener">arXiv:2511.11351</a></p>
+        <p class="auth"><strong>J. Beh</strong>, J. Morio, F. Simatos<span class="arx"> · <a href="https://arxiv.org/abs/2511.11351" target="_blank" rel="noopener">arXiv:2511.11351</a></span></p>
       </div></li>
       <li class="pub"><span class="yr">2025</span><div>
         <h4>Affine invariant interacting Langevin dynamics in Markov chain importance sampling for rare event estimation</h4>
-        <p class="auth"><strong>J. Beh</strong>, J. Morio, F. Simatos, S. Weissmann</p>
-        <p class="venue"><a href="https://arxiv.org/abs/2506.20185" target="_blank" rel="noopener">arXiv:2506.20185</a></p>
+        <p class="auth"><strong>J. Beh</strong>, J. Morio, F. Simatos, S. Weissmann<span class="arx"> · <a href="https://arxiv.org/abs/2506.20185" target="_blank" rel="noopener">arXiv:2506.20185</a></span></p>
       </div></li>
     </ol>
     </div>
@@ -206,8 +200,8 @@ footer{font-family:var(--mono);font-size:.75rem;color:var(--muted);border-top:1p
     <ol class="pubs">
       <li class="pub"><span class="yr">2025</span><div>
         <h4>Insight from the Kullback–Leibler divergence into adaptive importance sampling schemes for rare event analysis in high dimension</h4>
-        <p class="auth"><strong>J. Beh</strong>, Y. Shadmi, F. Simatos</p>
-        <p class="venue">The Annals of Applied Probability 35(2), 1083–1124 · <a href="https://arxiv.org/abs/2309.16828" target="_blank" rel="noopener">arXiv:2309.16828</a></p>
+        <p class="auth"><strong>J. Beh</strong>, Y. Shadmi, F. Simatos<span class="arx"> · <a href="https://arxiv.org/abs/2309.16828" target="_blank" rel="noopener">arXiv:2309.16828</a></span></p>
+        <p class="venue">The Annals of Applied Probability 35(2), 1083–1124</p>
       </div></li>
     </ol>
     </div>
@@ -413,7 +407,7 @@ window.yrRuns();
   const counts=new Map();
   pubs.forEach(li=>{
     const a=li.querySelector('.auth'); if(!a) return;
-    const names=a.textContent.split(',').map(x=>x.trim()).filter(x=>x && x!=='J. Beh');
+    const names=[...a.childNodes].filter(x=>!(x.classList&&x.classList.contains('arx'))).map(x=>x.textContent).join('').split(',').map(x=>x.trim()).filter(x=>x && x!=='J. Beh');
     li.dataset.co=JSON.stringify(names);
     names.forEach(n=>counts.set(n,(counts.get(n)||0)+1));
   });
